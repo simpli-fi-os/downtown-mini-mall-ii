@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Downtown Mini Mall II is a 10,530 sq ft vintage and antique marketplace on the historic Denton, TX town square. Antique furniture, vintage clothing, collectibles, vinyl records, gold, coins, and more since 1995.">
+  <title>Downtown Mini Mall II | Vintage &amp; Antique Marketplace | Denton, TX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --parchment: #f5ead6;
+      --parchment-dark: #e8d9be;
+      --ink: #2c1810;
+      --ink-light: #4a3228;
+      --rust: #8b3a2a;
+      --rust-light: #a84832;
+      --gold: #b8860b;
+      --gold-light: #d4a017;
+      --cream: #faf6ee;
+      --warm-gray: #6b5b4f;
+      --border: #c4a882;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Source Sans 3', Georgia, serif;
+      color: var(--ink);
+      background-color: var(--cream);
+      line-height: 1.7;
+      font-size: 17px;
+    }
+
+    /* --- Subtle aged texture via CSS --- */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 3px,
+          rgba(139, 115, 85, 0.015) 3px,
+          rgba(139, 115, 85, 0.015) 4px
+        );
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', 'Georgia', serif;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    a { color: var(--rust); text-decoration: none; transition: color 0.2s; }
+    a:hover { color: var(--gold); }
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* --- SKIP LINK --- */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      background: var(--ink);
+      color: var(--cream);
+      padding: 0.5rem 1rem;
+      z-index: 10000;
+      border-radius: 0 0 4px 4px;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* --- HEADER / NAV --- */
+    header {
+      background: var(--ink);
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .nav-brand {
+      color: var(--parchment);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .nav-brand span { color: var(--gold-light); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--parchment-dark);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    nav a:hover { color: var(--gold-light); }
+
+    /* --- HERO --- */
+    .hero {
+      background:
+        linear-gradient(160deg, var(--ink) 0%, #3d2317 50%, var(--rust) 100%);
+      color: var(--parchment);
+      padding: 5rem 1.25rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 80%, rgba(184,134,11,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(139,58,42,0.2) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; max-width: 750px; margin: 0 auto; }
+
+    .hero-tagline {
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--parchment-dark);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-facts {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(196,168,130,0.3);
+    }
+
+    .hero-fact {
+      text-align: center;
+    }
+    .hero-fact strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--gold-light);
+    }
+    .hero-fact span {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--parchment-dark);
+    }
+
+    .hero-cta {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.85rem 2.2rem;
+      background: var(--gold);
+      color: var(--cream);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.9rem;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .hero-cta:hover { background: var(--gold-light); color: var(--cream); }
+
+    /* --- SECTIONS --- */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 1.25rem;
+    }
+
+    .section-label {
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .section h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+      margin-bottom: 2rem;
+    }
+
+    /* --- STORY SECTION --- */
+    .story-band {
+      background: var(--parchment);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .story-content p {
+      max-width: 700px;
+      margin-bottom: 1.25rem;
+      font-size: 1.05rem;
+      color: var(--ink-light);
+    }
+
+    .story-callout {
+      background: var(--cream);
+      border-left: 4px solid var(--gold);
+      padding: 1.25rem 1.5rem;
+      margin: 2rem 0;
+      max-width: 700px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--warm-gray);
+    }
+
+    /* --- TREASURE MAP (What You'll Find) --- */
+    .treasure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .treasure-item {
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    .treasure-item::before {
+      content: attr(data-icon);
+      position: absolute;
+      top: 0.75rem;
+      right: 1rem;
+      font-size: 1.4rem;
+      opacity: 0.15;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .treasure-item h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+      color: var(--rust);
+    }
+
+    .treasure-item p {
+      font-size: 0.92rem;
+      color: var(--warm-gray);
+      line-height: 1.6;
+    }
+
+    /* --- REVIEWS --- */
+    .reviews-band {
+      background:
+        linear-gradient(160deg, var(--ink) 0%, #3d2317 100%);
+      color: var(--parchment);
+    }
+
+    .reviews-band .section-label { color: var(--gold-light); }
+    .reviews-band h2 { color: var(--parchment); }
+    .reviews-band .divider { background: var(--gold-light); }
+
+    .stars {
+      color: var(--gold-light);
+      font-size: 1.3rem;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.25rem;
+    }
+
+    .rating-summary {
+      font-size: 0.95rem;
+      color: var(--parchment-dark);
+      margin-bottom: 2.5rem;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .review {
+      padding: 1.5rem;
+      background: rgba(255,255,255,0.08);
+      border-radius: 4px;
+      border-left: 3px solid var(--gold);
+    }
+
+    .review blockquote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      margin-bottom: 0.75rem;
+      line-height: 1.6;
+      font-size: 1.05rem;
+      color: var(--parchment);
+    }
+
+    .review cite {
+      font-size: 0.85rem;
+      color: var(--parchment-dark);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .review .stars {
+      color: var(--gold-light);
+      margin-bottom: 0.5rem;
+    }
+
+    /* --- VISIT SECTION --- */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .visit-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .visit-card h3 {
+      font-size: 1.15rem;
+      color: var(--rust);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--gold);
+      display: inline-block;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .hours-table tr { border-bottom: 1px solid var(--border); }
+    .hours-table td {
+      padding: 0.5rem 0;
+      font-size: 0.95rem;
+    }
+    .hours-table td:last-child {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .hours-table .closed td:last-child { color: var(--rust); }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .contact-list li {
+      font-size: 0.95rem;
+    }
+
+    .contact-list a {
+      font-weight: 600;
+    }
+
+    .location-context {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      color: var(--ink-light);
+      line-height: 1.7;
+    }
+
+    /* --- FAQ --- */
+    .faq-band {
+      background: var(--parchment);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-list {
+      max-width: 750px;
+      display: grid;
+      gap: 1.75rem;
+    }
+
+    .faq-item h3 {
+      font-size: 1.1rem;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .faq-item p {
+      color: var(--ink-light);
+      font-size: 0.95rem;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      background: var(--ink);
+      color: var(--parchment-dark);
+      border-top: 3px solid var(--gold);
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    footer p { margin-bottom: 0.5rem; }
+    footer a { color: var(--gold-light); }
+    footer a:hover { color: var(--parchment); }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    /* --- CHARLIE THE GHOST EASTER EGG (Reimagined) --- */
+    .charlie-zone {
+      background: linear-gradient(180deg, #1a110b 0%, #0d0806 60%, #110e0a 100%);
+      min-height: 400px;
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+    }
+
+    .charlie-stage {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* The ghost */
+    .charlie-ghost {
+      position: absolute;
+      width: 40px;
+      height: 50px;
+      left: 50px;
+      top: 160px;
+      z-index: 5;
+      transition: left 2.5s ease-in-out, top 2.5s ease-in-out;
+      filter: drop-shadow(0 0 8px rgba(255,255,255,0.15));
+    }
+
+    .ghost-body {
+      position: absolute;
+      width: 40px;
+      height: 38px;
+      background: radial-gradient(ellipse at 50% 30%, rgba(255,255,255,0.55) 0%, rgba(220,225,235,0.3) 60%, rgba(200,210,220,0.15) 100%);
+      border-radius: 50% 50% 0 0;
+      top: 0;
+      left: 0;
+      filter: blur(0.5px);
+      animation: ghostBob 2s ease-in-out infinite;
+    }
+
+    .ghost-tail {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 18px;
+      overflow: hidden;
+    }
+
+    .ghost-tail::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at 50% 0%, rgba(220,225,235,0.3) 0%, transparent 80%);
+      clip-path: polygon(0% 0%, 15% 100%, 30% 30%, 50% 100%, 70% 30%, 85% 100%, 100% 0%);
+      animation: tailWiggle 3s ease-in-out infinite;
+    }
+
+    .ghost-eye {
+      position: absolute;
+      width: 5px;
+      height: 6px;
+      background: rgba(30,20,15,0.7);
+      border-radius: 50%;
+      top: 14px;
+    }
+    .ghost-eye.left { left: 11px; }
+    .ghost-eye.right { left: 24px; }
+
+    .ghost-mouth {
+      position: absolute;
+      width: 6px;
+      height: 7px;
+      border: 2px solid rgba(30,20,15,0.5);
+      background: rgba(30,20,15,0.3);
+      border-radius: 50%;
+      top: 22px;
+      left: 17px;
+    }
+
+    /* Ghost trail */
+    .ghost-trail {
+      position: absolute;
+      width: 30px;
+      height: 20px;
+      background: radial-gradient(ellipse, rgba(255,255,255,0.06) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+      animation: trailFade 2s ease-out forwards;
+    }
+
+    @keyframes trailFade {
+      0% { opacity: 0.6; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.8); }
+    }
+
+    @keyframes ghostBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes tailWiggle {
+      0%, 100% { clip-path: polygon(0% 0%, 15% 100%, 30% 30%, 50% 100%, 70% 30%, 85% 100%, 100% 0%); }
+      50% { clip-path: polygon(0% 0%, 10% 80%, 25% 20%, 50% 90%, 75% 20%, 90% 80%, 100% 0%); }
+    }
+
+    /* Antique items */
+    .charlie-item {
+      position: absolute;
+      z-index: 3;
+      transition: left 2.5s ease-in-out, top 2.5s ease-in-out, opacity 0.8s ease;
+    }
+
+    .charlie-item.hidden { opacity: 0; }
+
+    .charlie-item.carried {
+      z-index: 6;
+      transition: left 0s, top 0s, opacity 0.3s ease;
+    }
+
+    /* Clock */
+    .item-clock {
+      width: 22px;
+      height: 22px;
+      border: 2px solid rgba(196,168,130,0.5);
+      border-radius: 50%;
+      position: relative;
+    }
+    .item-clock::before {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 9px;
+      width: 2px;
+      height: 7px;
+      background: rgba(196,168,130,0.5);
+      transform-origin: bottom center;
+      transform: rotate(30deg);
+    }
+    .item-clock::after {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 9px;
+      width: 2px;
+      height: 5px;
+      background: rgba(196,168,130,0.4);
+      transform-origin: bottom center;
+      transform: rotate(-60deg);
+    }
+
+    /* Vase */
+    .item-vase {
+      width: 16px;
+      height: 26px;
+      background: rgba(139,58,42,0.45);
+      border-radius: 30% 30% 45% 45%;
+      position: relative;
+    }
+    .item-vase::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 3px;
+      width: 10px;
+      height: 5px;
+      border: 2px solid rgba(139,58,42,0.4);
+      border-bottom: none;
+      border-radius: 40% 40% 0 0;
+    }
+
+    /* Picture frame */
+    .item-frame {
+      width: 20px;
+      height: 24px;
+      border: 2px solid rgba(184,134,11,0.5);
+      position: relative;
+    }
+    .item-frame::before {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border: 1px solid rgba(184,134,11,0.3);
+    }
+
+    /* Lamp */
+    .item-lamp {
+      width: 18px;
+      height: 28px;
+      position: relative;
+    }
+    .item-lamp::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-bottom: 14px solid rgba(196,168,130,0.4);
+      border-left: 3px solid transparent;
+      border-right: 3px solid transparent;
+      border-top: none;
+      border-radius: 4px 4px 0 0;
+    }
+    .item-lamp::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 6px;
+      width: 6px;
+      height: 14px;
+      background: rgba(196,168,130,0.35);
+      border-radius: 0 0 2px 2px;
+    }
+
+    /* Record */
+    .item-record {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(30,20,15,0.6) 20%, rgba(50,35,25,0.5) 22%, rgba(30,20,15,0.6) 40%, rgba(50,35,25,0.5) 42%, rgba(30,20,15,0.6) 100%);
+      border: 1px solid rgba(80,60,40,0.4);
+      position: relative;
+    }
+    .item-record::after {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 4px;
+      height: 4px;
+      background: rgba(196,168,130,0.5);
+      border-radius: 50%;
+    }
+
+    /* Ambient fog across stage */
+    .charlie-ambient-fog {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .charlie-ambient-fog .fog-wisp {
+      position: absolute;
+      width: 200px;
+      height: 50px;
+      background: radial-gradient(ellipse, rgba(255,255,255,0.04) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(10px);
+      opacity: 0;
+    }
+
+    .charlie-ambient-fog .fog-wisp:nth-child(1) {
+      top: 25%;
+      animation: cFogDrift 12s 1s linear infinite;
+    }
+    .charlie-ambient-fog .fog-wisp:nth-child(2) {
+      top: 55%;
+      width: 260px;
+      animation: cFogDrift 15s 3s linear infinite;
+    }
+    .charlie-ambient-fog .fog-wisp:nth-child(3) {
+      top: 75%;
+      width: 180px;
+      animation: cFogDriftR 10s 2s linear infinite;
+    }
+
+    @keyframes cFogDrift {
+      0% { left: -260px; opacity: 0; }
+      10% { opacity: 0.5; }
+      80% { opacity: 0.3; }
+      100% { left: 110%; opacity: 0; }
+    }
+    @keyframes cFogDriftR {
+      0% { left: 110%; opacity: 0; }
+      10% { opacity: 0.4; }
+      80% { opacity: 0.2; }
+      100% { left: -200px; opacity: 0; }
+    }
+
+    .charlie-caption {
+      position: absolute;
+      bottom: 16px;
+      width: 100%;
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.85rem;
+      color: rgba(196,168,130,0.3);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 480px) {
+      .nav-inner { justify-content: center; text-align: center; }
+      nav ul { justify-content: center; gap: 1rem; }
+      .hero { padding: 3.5rem 1rem 3rem; }
+      .hero-facts { gap: 1.25rem; }
+      .treasure-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <!-- JSON-LD: LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Downtown Mini Mall II",
+    "description": "A 10,530 square foot multi-vendor vintage and antique marketplace on the historic Denton, Texas town square. Established circa 1995 by Leo and Shirley Will, carrying on a legacy that began in 1980. Features antique furniture, vintage clothing, collectibles, vinyl records, musical instruments, jewelry, coins, army surplus, and more.",
+    "url": "https://simpli-fi-os.github.io/downtown-mini-mall-ii/",
+    "telephone": "+19403872218",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "118-120 N Locust St",
+      "addressLocality": "Denton",
+      "addressRegion": "TX",
+      "postalCode": "76201",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 33.2153,
+      "longitude": -97.1331
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+        "opens": "10:00",
+        "closes": "18:00"
+      }
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.4",
+      "reviewCount": "96",
+      "bestRating": "5"
+    },
+    "image": "",
+    "priceRange": "$",
+    "sameAs": [
+      "https://www.facebook.com/downtownminimall"
+    ],
+    "founder": {
+      "@type": "Person",
+      "name": "Leo Will"
+    },
+    "foundingDate": "1995",
+    "areaServed": {
+      "@type": "City",
+      "name": "Denton",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Texas"
+      }
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Vintage & Antique Items",
+      "itemListElement": [
+        {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Antique Furniture"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Vintage Clothing"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Vinyl Records"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Collectibles & Memorabilia"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Jewelry, Gold & Coins"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Army Surplus"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Musical Instruments"}}
+      ]
+    }
+  }
+  </script>
+
+  <!-- JSON-LD: FAQ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where is Downtown Mini Mall II located?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Downtown Mini Mall II is located at 118-120 N Locust St, Denton, TX 76201, right on the historic Denton town square in the Courthouse Square National Register Historic District. It is about 40 miles north of Dallas/Fort Worth, easily accessible from I-35 via Exit 465B."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the hours for Downtown Mini Mall II?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Downtown Mini Mall II is open Monday through Saturday from 10:00 AM to 6:00 PM. They are closed on Sundays."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What kind of items can I find at Downtown Mini Mall II?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The 10,530 square foot marketplace features dozens of vendor booths selling antique furniture, vintage clothing, vinyl records, VHS tapes, vintage video games, collectibles and memorabilia (Star Wars, Elvis, Barbies), musical instruments, sterling silver and gold jewelry, coins, knives, swords, army surplus gear, clocks, radios, telephones, home decor, books, and kitchenware."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I negotiate prices at Downtown Mini Mall II?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, many vendors are open to negotiation. As regular customers say, 'If the price is too high and you want to make a deal, it never hurts to just ask.' Pricing is generally considered fair for the quality and rarity of items."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Downtown Mini Mall II buy gold and coins?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, Downtown Mini Mall II buys and sells gold and coins. They also carry sterling silver jewelry and other precious metals. If you have gold or coins to sell, bring them in during business hours for evaluation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happened to the original Downtown Mini Mall?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The original Downtown Mini Mall, opened by Leo Will in 1980 in an old Woolworth building at 108 N Locust, was destroyed by a fire in December 2017. Downtown Mini Mall II, located at 118-120 N Locust in the historic 1913 McCrory's building, survived and continues the legacy as a Denton Square institution."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is there parking near Downtown Mini Mall II?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, there is free street parking around the Denton town square and nearby public parking areas. The store is located on N Locust Street, part of the walkable historic downtown district."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ========== HEADER ========== -->
+<header>
+  <div class="nav-inner">
+    <div class="nav-brand">Downtown Mini Mall <span>II</span></div>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#treasures">What's Inside</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero" aria-label="Introduction">
+  <div class="hero-content">
+    <p class="hero-tagline">Denton's Legendary Treasure Hunt Since 1980</p>
+    <h1>Downtown Mini Mall II</h1>
+    <p class="hero-subtitle">10,530 square feet of vintage finds, antique wonders, and stories waiting to be discovered on the historic Denton Square.</p>
+    <a href="#visit" class="hero-cta">Plan Your Visit</a>
+    <div class="hero-facts">
+      <div class="hero-fact">
+        <strong>45+</strong>
+        <span>Years on the Square</span>
+      </div>
+      <div class="hero-fact">
+        <strong>10,530</strong>
+        <span>Sq Ft of Finds</span>
+      </div>
+      <div class="hero-fact">
+        <strong>4.4</strong>
+        <span>Google Stars</span>
+      </div>
+      <div class="hero-fact">
+        <strong>1913</strong>
+        <span>Historic Building</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MAIN ========== -->
+<main id="main">
+
+  <!-- ===== STORY ===== -->
+  <section class="story-band" id="story">
+    <div class="section">
+      <p class="section-label">The Story</p>
+      <h2>A Denton Square Institution</h2>
+      <div class="divider"></div>
+      <div class="story-content">
+        <p>In 1980, Leo and Shirley Will opened the original Downtown Mini Mall in an old Woolworth building at 108 N Locust Street. What started as a multi-vendor marketplace quickly became a cornerstone of the Denton town square, a place where locals and visitors spent hours wandering aisles packed with decades of Americana.</p>
+        <p>Around 1995, the operation expanded into the building next door at 118 N Locust&mdash;a handsome structure built in 1913 that once housed McCrory&rsquo;s Variety Store. That became Downtown Mini Mall II, and it&rsquo;s been a treasure hunter&rsquo;s paradise ever since.</p>
+        <p>In December 2017, a devastating fire destroyed the original Mini Mall. But Mini Mall II survived, and with it the legacy that Leo and Shirley built. Today, it stands as a living archive of the past: 10,530 square feet of vendor booths filled with everything from antique furniture and army surplus to Star Wars collectibles and vintage vinyl.</p>
+        <div class="story-callout">
+          Legend has it the original mall was haunted by a friendly ghost nicknamed &ldquo;Charlie,&rdquo; known for hiding items from customers and staff. Some say his playful spirit lives on in the aisles of Mini Mall II.
+        </div>
+        <p>The building itself is part of the Courthouse Square National Register Historic District, surrounded by the independent shops, coffeehouses, and live music venues that make downtown Denton one of the most beloved squares in North Texas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHAT YOU'LL FIND ===== -->
+  <section id="treasures">
+    <div class="section">
+      <p class="section-label">The Treasure Map</p>
+      <h2>What You&rsquo;ll Find Inside</h2>
+      <div class="divider"></div>
+      <p style="max-width:700px;color:var(--ink-light);margin-bottom:0.5rem;">Every visit is different. Dozens of independent vendors rotate their collections, so there&rsquo;s always something new hiding in the aisles. Here&rsquo;s a taste of what awaits:</p>
+
+      <div class="treasure-grid">
+        <article class="treasure-item" data-icon="F">
+          <h3>Antique Furniture</h3>
+          <p>Dressers, chairs, tables, and cabinets spanning every era from Victorian to mid-century modern.</p>
+        </article>
+        <article class="treasure-item" data-icon="V">
+          <h3>Vintage Clothing</h3>
+          <p>Western wear, denim, leather jackets, dresses, hats, and accessories from decades past.</p>
+        </article>
+        <article class="treasure-item" data-icon="R">
+          <h3>Vinyl Records &amp; Media</h3>
+          <p>Crates of LPs, 45s, VHS tapes, and vintage video games for collectors and casual browsers alike.</p>
+        </article>
+        <article class="treasure-item" data-icon="C">
+          <h3>Collectibles &amp; Memorabilia</h3>
+          <p>Star Wars figures, Elvis memorabilia, Barbie dolls, sports cards, and pop culture ephemera.</p>
+        </article>
+        <article class="treasure-item" data-icon="G">
+          <h3>Gold, Coins &amp; Jewelry</h3>
+          <p>Sterling silver, gold jewelry, coin collections, and precious metals. They buy and sell gold and coins.</p>
+        </article>
+        <article class="treasure-item" data-icon="A">
+          <h3>Army Surplus</h3>
+          <p>A dedicated vendor with military gear, field equipment, patches, and surplus clothing.</p>
+        </article>
+        <article class="treasure-item" data-icon="M">
+          <h3>Musical Instruments</h3>
+          <p>Guitars, harmonicas, and vintage instruments for players and collectors.</p>
+        </article>
+        <article class="treasure-item" data-icon="K">
+          <h3>Knives, Swords &amp; Blades</h3>
+          <p>Pocket knives, hunting knives, decorative swords, and edged collectibles.</p>
+        </article>
+        <article class="treasure-item" data-icon="H">
+          <h3>Home &amp; Kitchen</h3>
+          <p>Clocks, radios, telephones, kitchenware, books, and home decor from every decade.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REVIEWS ===== -->
+  <section class="reviews-band" id="reviews">
+    <div class="section">
+      <p class="section-label">From Our Visitors</p>
+      <h2>What People Are Saying</h2>
+      <div class="divider"></div>
+      <div class="stars" aria-label="4.4 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+      <p class="rating-summary">4.4 stars from 96+ Google reviews</p>
+
+      <div class="reviews-grid">
+        <article class="review">
+          <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote>"Best place to find odd and interesting antiques and collectibles in Denton!"</blockquote>
+          <cite>— Jacob Dill, via Google</cite>
+        </article>
+        <article class="review">
+          <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote>"I've bought some of my favorite jewelry pieces from here at a good price."</blockquote>
+          <cite>— Miranda Sue, via Google</cite>
+        </article>
+        <article class="review">
+          <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote>"Super interesting place, you can find a little bit of everything in here!"</blockquote>
+          <cite>— Ramiel Juan, via Google</cite>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VISIT ===== -->
+  <section id="visit">
+    <div class="section">
+      <p class="section-label">Plan Your Visit</p>
+      <h2>Come Find Your Treasure</h2>
+      <div class="divider"></div>
+
+      <div class="visit-grid">
+        <div class="visit-card">
+          <h3>Hours</h3>
+          <table class="hours-table">
+            <tr><td>Monday</td><td>10:00 AM &ndash; 6:00 PM</td></tr>
+            <tr><td>Tuesday</td><td>10:00 AM &ndash; 6:00 PM</td></tr>
+            <tr><td>Wednesday</td><td>10:00 AM &ndash; 6:00 PM</td></tr>
+            <tr><td>Thursday</td><td>10:00 AM &ndash; 6:00 PM</td></tr>
+            <tr><td>Friday</td><td>10:00 AM &ndash; 6:00 PM</td></tr>
+            <tr><td>Saturday</td><td>10:00 AM &ndash; 6:00 PM</td></tr>
+            <tr class="closed"><td>Sunday</td><td>Closed</td></tr>
+          </table>
+        </div>
+
+        <div class="visit-card">
+          <h3>Contact &amp; Location</h3>
+          <ul class="contact-list">
+            <li><strong>Address:</strong> <a href="https://www.google.com/maps/place/118+N+Locust+St,+Denton,+TX+76201" target="_blank" rel="noopener">118-120 N Locust St, Denton, TX 76201</a></li>
+            <li><strong>Phone:</strong> <a href="tel:+19403872218">(940) 387-2218</a></li>
+            <li><strong>Facebook:</strong> <a href="https://www.facebook.com/downtownminimall" target="_blank" rel="noopener">facebook.com/downtownminimall</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="location-context">
+        <strong>Getting Here:</strong> Downtown Mini Mall II sits right on the historic Denton town square, part of the Courthouse Square National Register Historic District. It&rsquo;s about 40 miles north of Dallas/Fort Worth, just off I-35 (Exit 465B). The store is within walking distance of popular Denton Square spots like Andy&rsquo;s Bar, Jupiter House Coffee, and West Oak Coffee Bar. The University of North Texas and Texas Woman&rsquo;s University campuses are both nearby. Free street parking is available around the square.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq-band" id="faq">
+    <div class="section">
+      <p class="section-label">Frequently Asked Questions</p>
+      <h2>Good Questions, Honest Answers</h2>
+      <div class="divider"></div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Where is Downtown Mini Mall II located?</h3>
+          <p>We&rsquo;re at 118-120 N Locust Street in Denton, TX 76201, right on the historic town square in the Courthouse Square National Register Historic District. About 40 miles north of Dallas/Fort Worth, take I-35 to Exit 465B.</p>
+        </article>
+        <article class="faq-item">
+          <h3>What are your hours?</h3>
+          <p>Monday through Saturday, 10:00 AM to 6:00 PM. Closed on Sundays.</p>
+        </article>
+        <article class="faq-item">
+          <h3>What kind of items can I find?</h3>
+          <p>Our 10,530 square feet are packed with antique furniture, vintage clothing, vinyl records, VHS tapes, vintage video games, collectibles (Star Wars, Elvis, Barbies), musical instruments, sterling silver and gold jewelry, coins, knives, swords, army surplus, clocks, radios, telephones, books, home decor, and kitchenware. Inventory changes constantly as vendors rotate their collections.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Can I negotiate prices?</h3>
+          <p>Many vendors are open to negotiation. As customers like to say, &ldquo;If the price is too high and you want to make a deal, it never hurts to just ask.&rdquo; Prices are generally fair for the quality and rarity of items.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Do you buy gold and coins?</h3>
+          <p>Yes. Downtown Mini Mall II buys and sells gold and coins. Bring items in during business hours for evaluation.</p>
+        </article>
+        <article class="faq-item">
+          <h3>What happened to the original Downtown Mini Mall?</h3>
+          <p>The original Mini Mall, opened by Leo Will in 1980 in an old Woolworth building at 108 N Locust, was tragically destroyed by a fire in December 2017. Mini Mall II, housed in the 1913 McCrory&rsquo;s building next door, survived and carries on the 45+ year legacy.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Is there parking nearby?</h3>
+          <p>Yes. Free street parking is available around the Denton town square, and there are nearby public parking areas. The entire downtown district is very walkable.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <ul class="footer-links">
+    <li><a href="tel:+19403872218">(940) 387-2218</a></li>
+    <li><a href="https://www.google.com/maps/place/118+N+Locust+St,+Denton,+TX+76201" target="_blank" rel="noopener">Get Directions</a></li>
+    <li><a href="https://www.facebook.com/downtownminimall" target="_blank" rel="noopener">Facebook</a></li>
+  </ul>
+  <p>&copy; 2026 Downtown Mini Mall II. All rights reserved.</p>
+  <p class="credit" style="opacity:0.5;font-size:0.8rem;">Built by Remy | <a href="https://simpli-fi-os.github.io/web-services/">Simpli-FI OS Web Services</a></p>
+</footer>
+
+<!-- ========== CHARLIE THE GHOST (Easter Egg — Reimagined) ========== -->
+<section class="charlie-zone" aria-hidden="true">
+  <div class="charlie-stage" id="charlie-stage">
+
+    <!-- Ambient fog -->
+    <div class="charlie-ambient-fog">
+      <div class="fog-wisp"></div>
+      <div class="fog-wisp"></div>
+      <div class="fog-wisp"></div>
+    </div>
+
+    <!-- Antique items Charlie will pick up and hide -->
+    <div class="charlie-item" id="ci-clock" style="left:80px;top:300px;">
+      <div class="item-clock"></div>
+    </div>
+    <div class="charlie-item" id="ci-vase" style="left:200px;top:100px;">
+      <div class="item-vase"></div>
+    </div>
+    <div class="charlie-item" id="ci-frame" style="left:420px;top:280px;">
+      <div class="item-frame"></div>
+    </div>
+    <div class="charlie-item" id="ci-lamp" style="left:550px;top:120px;">
+      <div class="item-lamp"></div>
+    </div>
+    <div class="charlie-item" id="ci-record" style="left:340px;top:200px;">
+      <div class="item-record"></div>
+    </div>
+
+    <!-- Charlie the ghost -->
+    <div class="charlie-ghost" id="charlie-ghost">
+      <div class="ghost-body">
+        <div class="ghost-eye left"></div>
+        <div class="ghost-eye right"></div>
+        <div class="ghost-mouth"></div>
+      </div>
+      <div class="ghost-tail"></div>
+    </div>
+
+  </div>
+  <div class="charlie-caption">Charlie is still hiding things&hellip;</div>
+</section>
+
+<script>
+(function() {
+  var stage = document.getElementById('charlie-stage');
+  var ghost = document.getElementById('charlie-ghost');
+  if (!stage || !ghost) return;
+
+  var items = [
+    { el: document.getElementById('ci-clock'), origX: 80, origY: 300 },
+    { el: document.getElementById('ci-vase'), origX: 200, origY: 100 },
+    { el: document.getElementById('ci-frame'), origX: 420, origY: 280 },
+    { el: document.getElementById('ci-lamp'), origX: 550, origY: 120 },
+    { el: document.getElementById('ci-record'), origX: 340, origY: 200 }
+  ];
+
+  // Hide spots where Charlie drops items
+  var hideSpots = [
+    { x: 30, y: 60 },
+    { x: 600, y: 340 },
+    { x: 620, y: 50 },
+    { x: 100, y: 350 },
+    { x: 350, y: 40 }
+  ];
+
+  var currentItem = 0;
+  var carriedItem = null;
+  var ghostX = 50, ghostY = 160;
+  var trailTimer = null;
+
+  // Clamp positions to stage bounds
+  function clampX(v) { return Math.max(10, Math.min(v, 650)); }
+  function clampY(v) { return Math.max(10, Math.min(v, 350)); }
+
+  function moveGhost(x, y, cb) {
+    ghostX = clampX(x);
+    ghostY = clampY(y);
+    ghost.style.left = ghostX + 'px';
+    ghost.style.top = ghostY + 'px';
+
+    // Drop a foggy trail
+    dropTrail();
+
+    // Wait for CSS transition to finish
+    setTimeout(cb, 2700);
+  }
+
+  function dropTrail() {
+    var trail = document.createElement('div');
+    trail.className = 'ghost-trail';
+    trail.style.left = ghostX + 'px';
+    trail.style.top = (ghostY + 20) + 'px';
+    stage.appendChild(trail);
+    setTimeout(function() {
+      if (trail.parentNode) trail.parentNode.removeChild(trail);
+    }, 2200);
+  }
+
+  function pickUpItem(item) {
+    carriedItem = item;
+    item.el.classList.add('carried');
+  }
+
+  function updateCarriedPosition() {
+    if (carriedItem) {
+      carriedItem.el.style.left = (ghostX + 10) + 'px';
+      carriedItem.el.style.top = (ghostY - 12) + 'px';
+    }
+  }
+
+  function hideItem(item) {
+    item.el.classList.remove('carried');
+    item.el.classList.add('hidden');
+    carriedItem = null;
+  }
+
+  function resetItem(item) {
+    item.el.classList.remove('hidden', 'carried');
+    item.el.style.left = item.origX + 'px';
+    item.el.style.top = item.origY + 'px';
+  }
+
+  // Main loop: ghost goes to item, picks it up, carries it to a hide spot, drops it
+  function cycle() {
+    if (currentItem >= items.length) {
+      // Reset all items and start over after a pause
+      setTimeout(function() {
+        items.forEach(resetItem);
+        currentItem = 0;
+        setTimeout(cycle, 1500);
+      }, 3000);
+      return;
+    }
+
+    var item = items[currentItem];
+    var spot = hideSpots[currentItem % hideSpots.length];
+
+    // Phase 1: float to the item
+    moveGhost(item.origX - 5, item.origY - 10, function() {
+      // Phase 2: pick it up
+      pickUpItem(item);
+
+      // Phase 3: float to hide spot (carry item along)
+      // Start a carry-position updater
+      var carryInterval = setInterval(updateCarriedPosition, 50);
+
+      moveGhost(spot.x, spot.y, function() {
+        clearInterval(carryInterval);
+        updateCarriedPosition();
+
+        // Phase 4: hide the item
+        setTimeout(function() {
+          hideItem(item);
+          currentItem++;
+
+          // Small pause then next item
+          setTimeout(cycle, 1200);
+        }, 400);
+      });
+    });
+  }
+
+  // Only run when section is visible (IntersectionObserver)
+  var started = false;
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function(entries) {
+      if (entries[0].isIntersecting && !started) {
+        started = true;
+        setTimeout(cycle, 800);
+      }
+    }, { threshold: 0.2 });
+    observer.observe(stage);
+  } else {
+    setTimeout(cycle, 1500);
+  }
+})();
+</script>
+
+</body>
+</html>
